@@ -8,6 +8,7 @@
 #### 2. masterブランチにマージ
     git checkout master
     git merge --no-ff develop -m "1.0.0 リリース"
+    ### コンフリクトなど発生した場合は修正。
 #### 3. テスト環境でテスト実施
     ### pom.xmlでテスト用のサードパーティJDBCドライバの依存定義をコメントイン。
     mvn -P all_test clean integration-test site
