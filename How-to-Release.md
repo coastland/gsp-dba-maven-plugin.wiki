@@ -1,14 +1,14 @@
 ## リリース方法
 例）↓ 1.0.0をリリースする時
 
-#### 1. developブランチのpom.xmlのバージョンからSNAPSHOTを消す。
+#### 1. developブランチ
     git checkout develop
-    ### pom.xmlのバージョンのSNAPSHOT削除
-    git commit -am "1.0.0リリース作業"
 #### 2. masterブランチにマージ
     git checkout master
-    git merge --no-ff develop -m "1.0.0 リリース"
+    git merge --no-ff develop -m "1.0.0-SNAPSHOT"
     ### コンフリクトなど発生した場合は修正。
+    ### pom.xmlのバージョンのSNAPSHOT削除
+    git commit -am "1.0.0リリース"
 #### 3. テスト環境でテスト実施
     ### pom.xmlでテスト用のサードパーティJDBCドライバの依存定義をコメントイン。
     mvn -P all_test clean integration-test site
