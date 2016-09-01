@@ -5,7 +5,7 @@
     git checkout develop
 #### 2. masterブランチにマージ
     git checkout master
-    git merge --no-ff develop -m "1.0.0-SNAPSHOT"
+    git merge --no-ff develop -m "merge 1.0.0-SNAPSHOT"
     ### コンフリクトなど発生した場合は修正。
     ### pom.xmlのバージョンのSNAPSHOT削除
     git commit -am "1.0.0リリース"
