@@ -11,6 +11,7 @@
     git commit -am "1.0.0リリース"
 #### 3. テスト環境でテスト実施
     ### pom.xmlでテスト用のサードパーティJDBCドライバの依存定義をコメントイン。
+    ### ※JDK6環境で実施。
     mvn -P all_test clean integration-test site
     ### 結果確認
     git reset @ --hard
