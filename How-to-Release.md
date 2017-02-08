@@ -15,9 +15,11 @@
     mvn -P all_test clean integration-test site
     ### 結果確認
     git reset @ --hard
-#### 4. プッシュ
+#### 4. OSSRHへデプロイ
+    mvn -P ossrh deploy
+#### 5. プッシュ
     git push
-#### 5. リリース
+#### 6. リリース
     ### Releasesページで必要事項記入。
 
 ```
@@ -47,7 +49,7 @@
 
 *ビルドしたjarの添付。*
 
-#### 6. developブランチのバージョンアップ
+#### 7. developブランチのバージョンアップ
     git checkout develop
     ### pom.xmlのバージョンを一つ上げる＋ 「-SNAPSHOT」付与。
     git commit -am "1.0.1-SNAPSHOT START"
