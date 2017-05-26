@@ -3,25 +3,24 @@
 
 #### 1. developブランチ
     git checkout develop
+    ### pom.xmlのバージョンのSNAPSHOT削除
+    git commit -am "Change version, For release 1.0.0."
 #### 2. masterブランチにマージ
     git checkout master
-    git merge --no-ff develop -m "merge 1.0.0-SNAPSHOT"
+    git merge --no-ff develop -m "Merge develop, 1.0.0."
     ### コンフリクトなど発生した場合は修正。
-    ### pom.xmlのバージョンのSNAPSHOT削除
-    git commit -am "1.0.0リリース"
 #### 3. テスト環境でテスト実施
     ### pom.xmlでテスト用のサードパーティJDBCドライバの依存定義をコメントイン。
-    ### ※JDK1.7.0_79で実施。
+    ### ※JDK1.8系で実施すること。
     mvn -P all_test clean integration-test site
-    ### 結果確認
+    ### 結果を確認。OKなら下記コマンドでテスト用に行ったJDBCドライバ修正を元に戻す。
     git reset @ --hard
 #### 4. OSSRHへデプロイ
     mvn -P ossrh deploy
-#### 5. プッシュ
+#### 5. プッシュ(master)
     git push
 #### 6. リリース
     ### Releasesページで必要事項記入。
-
 ```
 1.0.0@Target: master
 ```
@@ -49,8 +48,8 @@
 
 *ビルドしたjarの添付。*
 
-#### 7. developブランチのバージョンアップ
+#### 7. developブランチ、1.1.0-SNAPSHOTスタート
     git checkout develop
-    ### pom.xmlのバージョンを一つ上げる＋ 「-SNAPSHOT」付与。
-    git commit -am "1.0.1-SNAPSHOT START"
+    ### pom.xmlでversionを1.1.0-SNAPSHOTに修正。
+    git commit -am "1.1.0-SNAPSHOT START"
     git push
